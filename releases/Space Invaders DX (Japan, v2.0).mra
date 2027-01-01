@@ -41,7 +41,7 @@
 		<part crc="218f31a4" name="d89-03.ic15"/>
 	</rom>
 
-	<switches default="fffe">
+	<switches default="feff">
 		<dip name="Cabinet" bits="0" values="0,1" ids="Upright,Cocktail"/>
 		<dip name="Flip Screen" bits="1" values="0,1" ids="On,Off"/>
 		<dip name="Service Mode" bits="2" values="0,1" ids="On,Off"/>
