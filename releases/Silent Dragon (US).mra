@@ -53,7 +53,7 @@
 		<part crc="e0de5c39" name="east-02.ic3"/>
 	</rom>
 
-	<switches default="bfff">
+	<switches default="ffbf">
 		<dip name="Unused" bits="0" values="0,1" ids="On,Off"/>
 		<dip name="Flip Screen" bits="1" values="0,1" ids="On,Off"/>
 		<dip name="Service Mode" bits="2" values="0,1" ids="On,Off"/>
