@@ -208,10 +208,15 @@ reg  [7:0] sc_fetch_line, sc_erase_line, sc_extra_line;
 reg        sc_page, sc_do_erase, sc_do_extra;
 reg        sc_wr_sel;      // half of the line buffer this fetch is filling
 
+// A write burst that has started always runs to its last beat, also when the core is reset
+// meanwhile (every ROM load and the OSD's Reset do that). The HPS side of the DDR3 port counts
+// the beats: one burst cut short leaves the port dead for every core until MiSTer restarts.
+wire sc_in_burst = (sstate == SC_ER_DATA) || (sstate == SC_EX_DATA);
+
 always_ff @(posedge clk) begin
     lb_we <= 1'b0;
 
-    if (reset) begin
+    if (reset && !sc_in_burst) begin
         sstate            <= SC_IDLE;
         ddr_scan.acquire  <= 1'b0;
         ddr_scan.read     <= 1'b0;
